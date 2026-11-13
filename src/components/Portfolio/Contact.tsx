@@ -1,123 +1,94 @@
-"use client";
+import { ArrowUpRight, FileDown, Github, Linkedin, Mail } from "lucide-react";
+import { site } from "@/data/site";
 
-import React, { useState } from "react";
-import { Mail, MapPin, Phone, ArrowRight } from "lucide-react";
-import { useToast } from "@/hooks/use-toast";
+const linkClass =
+  "flex min-h-11 items-center justify-between gap-3 rounded border border-border px-4 text-sm font-medium transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent";
 
-const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
-  const { toast } = useToast();
+const Contact = () => (
+  <section id="contact" aria-labelledby="contact-heading">
+    <div className="mx-auto max-w-content px-5 py-16 sm:px-8 sm:py-20">
+      <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-7">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            04 / Contact
+          </p>
+          <h2
+            id="contact-heading"
+            className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl"
+          >
+            Get in touch
+          </h2>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+            Hiring, contracting or need a product built? Email is the fastest
+            way to reach me and I reply from there.
+          </p>
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    toast({
-      title: "Message received.",
-      description: "I'll respond within 24 hours.",
-    });
-    setFormData({ name: "", email: "", message: "" });
-  };
+          <a
+            href={`mailto:${site.email}`}
+            className="mt-7 inline-flex min-h-11 items-center gap-2.5 break-all text-lg font-medium text-accent underline decoration-accent/40 decoration-1 underline-offset-4 transition-colors hover:decoration-accent sm:text-2xl"
+          >
+            <Mail aria-hidden="true" size={20} className="shrink-0" />
+            {site.email}
+          </a>
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData((prev) => ({ ...prev, [e.target.name]: e.target.value }));
-  };
+          <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            Based in {site.location}
+          </p>
+        </div>
 
-  return (
-    <section id="contact" className="py-32 px-6 bg-[#0a0a0a] border-t border-white/10">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid lg:grid-cols-2 gap-20 items-start">
-          
-          {/* Left Column: Info */}
-          <div className="space-y-12">
-            <div>
-              <span className="text-zinc-500 font-semibold text-xs tracking-widest uppercase mb-4 block">Contact</span>
-              <h2 className="text-4xl md:text-5xl font-medium tracking-tight text-white mb-6">
-                Let's start a <br />
-                <span className="text-zinc-400 italic font-serif font-light">Conversation.</span>
-              </h2>
-              <p className="text-zinc-400 text-lg max-w-sm leading-relaxed font-light">
-                Currently available for new opportunities and collaborations. Reach out to discuss your next project.
-              </p>
-            </div>
-
-            {/* Quick Contact Links */}
-            <div className="space-y-8 pt-8 border-t border-white/10">
-              {[
-                { icon: Mail, label: "Email", value: "isaacnerds@gmail.com", href: "mailto:isaacnerds@gmail.com" },
-                { icon: Phone, label: "Phone", value: "+234 703 298 3433", href: "tel:+2347032983433" },
-                { icon: MapPin, label: "Location", value: "Abuja / Kaduna, Nigeria", href: "#" },
-              ].map((item, i) => (
-                <a 
-                  href={item.href} 
-                  key={i} 
-                  className="flex items-center gap-6 group transition-all"
-                >
-                  <div className="w-12 h-12 flex items-center justify-center border border-white/10 group-hover:border-white transition-colors">
-                    <item.icon className="w-5 h-5 text-white" strokeWidth={1.5} />
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500">{item.label}</p>
-                    <p className="text-lg text-zinc-300 group-hover:text-white transition-colors">{item.value}</p>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Column: Minimal Form */}
-          <div className="lg:mt-0 p-8 sm:p-12 border border-white/10 bg-[#0a0a0a]">
-            <form onSubmit={handleSubmit} className="space-y-10">
-              <div className="space-y-4">
-                <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 block">Name</label>
-                <input
-                  name="name"
-                  placeholder="John Doe"
-                  value={formData.name}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-transparent border-b border-white/20 focus:border-white text-white py-3 outline-none transition-colors rounded-none"
-                />
-              </div>
-              
-              <div className="space-y-4">
-                <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 block">Email</label>
-                <input
-                  name="email"
-                  type="email"
-                  placeholder="john@example.com"
-                  value={formData.email}
-                  onChange={handleChange}
-                  required
-                  className="w-full bg-transparent border-b border-white/20 focus:border-white text-white py-3 outline-none transition-colors rounded-none"
-                />
-              </div>
-
-              <div className="space-y-4">
-                <label className="text-[10px] font-semibold uppercase tracking-widest text-zinc-500 block">Message</label>
-                <textarea
-                  name="message"
-                  placeholder="Tell me about your project..."
-                  value={formData.message}
-                  onChange={handleChange}
-                  required
-                  rows={4}
-                  className="w-full bg-transparent border-b border-white/20 focus:border-white text-white py-3 outline-none transition-colors resize-none rounded-none"
-                />
-              </div>
-
-              <button 
-                type="submit" 
-                className="group flex items-center justify-between w-full h-14 px-6 bg-white text-black hover:bg-zinc-200 transition-colors"
+        <div className="lg:col-span-5">
+          <h3 className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            Elsewhere
+          </h3>
+          <ul className="mt-3 space-y-2">
+            <li>
+              <a
+                href={site.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={linkClass}
               >
-                <span className="text-xs font-bold tracking-widest uppercase">Send Message</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-            </form>
-          </div>
-
+                <span className="flex items-center gap-2.5">
+                  <Github aria-hidden="true" size={16} />
+                  GitHub
+                </span>
+                <ArrowUpRight aria-hidden="true" size={15} className="text-muted" />
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+            {site.linkedin && (
+              <li>
+                <a
+                  href={site.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  <span className="flex items-center gap-2.5">
+                    <Linkedin aria-hidden="true" size={16} />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight aria-hidden="true" size={15} className="text-muted" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              </li>
+            )}
+            {site.cvUrl && (
+              <li>
+                <a href={site.cvUrl} download={site.cvFileName} className={linkClass}>
+                  <span className="flex items-center gap-2.5">
+                    <FileDown aria-hidden="true" size={16} />
+                    Download CV
+                  </span>
+                  <span className="font-mono text-[11px] text-muted">PDF</span>
+                </a>
+              </li>
+            )}
+          </ul>
         </div>
       </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Contact;

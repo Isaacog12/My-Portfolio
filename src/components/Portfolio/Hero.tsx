@@ -1,104 +1,64 @@
-import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
-import { Github, Mail, ArrowDownRight } from "lucide-react";
+import { ArrowDown, FileDown } from "lucide-react";
+import { site } from "@/data/site";
 
-const Hero = () => {
-  const [time, setTime] = useState("");
+const Hero = () => (
+  <section
+    id="top"
+    aria-labelledby="hero-heading"
+    className="border-b border-border"
+  >
+    <div className="mx-auto max-w-content px-5 py-14 sm:px-8 sm:py-20 lg:py-24">
+      <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+        {site.name}
+        <span aria-hidden="true" className="px-2">
+          /
+        </span>
+        {site.shortName}
+        <span aria-hidden="true" className="px-2">
+          /
+        </span>
+        {site.location}
+      </p>
 
-  useEffect(() => {
-    const updateClock = () => {
-      const now = new Date();
-      setTime(now.toLocaleTimeString('en-US', { 
-        hour: '2-digit', 
-        minute: '2-digit',
-        hour12: true 
-      }));
-    };
-    updateClock();
-    const interval = setInterval(updateClock, 1000);
-    return () => clearInterval(interval);
-  }, []);
+      <h1
+        id="hero-heading"
+        className="mt-6 max-w-3xl text-[2rem] font-semibold leading-[1.1] tracking-[-0.03em] sm:text-5xl lg:text-[3.5rem]"
+      >
+        {site.statement}
+      </h1>
 
-  return (
-    <section className="min-h-screen relative flex items-center bg-[#0a0a0a] pt-24 pb-12 px-6">
-      <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
-        
-        {/* Main Typography Column */}
-        <div className="lg:col-span-8 flex flex-col justify-end">
-          <motion.p 
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="text-zinc-500 text-xs font-semibold tracking-widest uppercase mb-8"
-          >
-            Software Engineer / Designer
-          </motion.p>
+      <p className="mt-6 max-w-2xl text-base leading-relaxed text-muted sm:text-lg">
+        {site.stackLine}
+      </p>
 
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
-            className="text-6xl sm:text-8xl md:text-[8rem] font-bold tracking-tighter text-white leading-[0.85] uppercase"
-          >
-            Full Stack<br />
-            <span className="text-zinc-400 font-light">Developer</span>
-          </motion.h1>
-        </div>
-
-        {/* Narrative & Actions Column */}
-        <motion.div 
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="lg:col-span-4 flex flex-col gap-12 lg:pb-4"
+      <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <a
+          href="#work"
+          className="inline-flex min-h-11 items-center justify-center gap-2 rounded bg-accent px-5 text-sm font-medium text-accent-foreground transition-colors hover:bg-accent-strong"
         >
-          <p className="text-lg text-zinc-400 font-light leading-relaxed max-w-sm">
-            Building robust web applications and scalable digital solutions with an emphasis on performance and clean design.
-          </p>
-
-          <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
-            <button 
-              onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-              className="group flex items-center justify-between w-full sm:w-auto min-w-[200px] h-14 px-6 border border-white/20 hover:border-white transition-colors duration-300"
-            >
-              <span className="text-white text-xs font-semibold tracking-widest uppercase">View Work</span>
-              <ArrowDownRight className="w-4 h-4 text-white group-hover:translate-x-1 group-hover:translate-y-1 transition-transform" />
-            </button>
-
-            <div className="flex items-center gap-6 px-2">
-              {[
-                { Icon: Github, href: "https://github.com/isaacog12" },
-                { Icon: Mail, href: "mailto:isaacnerds@gmail.com" }
-              ].map(({ Icon, href }, i) => (
-                <a
-                  key={i}
-                  href={href}
-                  className="text-zinc-500 hover:text-white transition-colors duration-300"
-                >
-                  <Icon size={20} strokeWidth={1.5} />
-                </a>
-              ))}
-            </div>
-          </div>
-        </motion.div>
-
+          View projects
+          <ArrowDown aria-hidden="true" size={16} />
+        </a>
+        <a
+          href="#contact"
+          className="inline-flex min-h-11 items-center justify-center rounded border border-border px-5 text-sm font-medium transition-colors hover:border-accent hover:bg-accent-soft hover:text-accent"
+        >
+          Contact
+        </a>
+        {site.cvUrl && (
+          <a
+            href={site.cvUrl}
+            download={site.cvFileName}
+            className="inline-flex min-h-11 items-center justify-center gap-2 rounded px-5 text-sm font-medium text-muted transition-colors hover:text-foreground"
+          >
+            <FileDown aria-hidden="true" size={16} />
+            Download CV
+            <span className="sr-only">(PDF)</span>
+          </a>
+        )}
       </div>
-      
-      {/* Status Bar Footer */}
-      <div className="absolute bottom-0 left-0 w-full border-t border-white/10 px-6">
-        <div className="max-w-7xl mx-auto h-16 flex justify-between items-center text-zinc-500 text-xs font-semibold tracking-widest uppercase">
-          <div className="flex items-center gap-4">
-            <div className="w-2 h-2 bg-emerald-500/50" />
-            <span>Available for Work</span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline">Local Time:</span>
-            <span className="text-zinc-300">{time || "00:00"}</span>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
+    </div>
+  </section>
+);
 
 export default Hero;
