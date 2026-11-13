@@ -15,8 +15,8 @@ export const site = {
   // TODO: add your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/your-handle".
   // The link is hidden while this is empty.
   linkedin: "",
-  // The PDF in public/ came with the previous site. Replace it with your current CV.
-  cvUrl: "/Tife-CV.pdf",
+  // Replace the file in public/ to update the downloadable CV.
+  cvUrl: "/Ogbomo-Isaac-CV.pdf",
   cvFileName: "Ogbomo-Isaac-CV.pdf",
   // Domain taken from the CV in public/. TODO: confirm this is where the site is deployed; it is used in index.html, robots.txt and sitemap.xml.
   url: "https://tife-99.vercel.app",
