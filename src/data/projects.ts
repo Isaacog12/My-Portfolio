@@ -47,7 +47,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "TanStack Start", "Supabase", "Tailwind"],
     // Reused from the previous site — confirm this is still the canonical live URL.
     liveUrl: "https://www.tixnaija.name.ng/",
-    // TODO: add the public repository URL.
+    repoUrl: "https://github.com/Isaacog12/tixnaija",
   },
   {
     slug: "vunatransport",
