@@ -47,7 +47,7 @@ export const projects: Project[] = [
     stack: ["React", "TypeScript", "TanStack Start", "Supabase", "Tailwind"],
     // Reused from the previous site — confirm this is still the canonical live URL.
     liveUrl: "https://www.tixnaija.name.ng/",
-    // TODO: add the public repository URL.
+    repoUrl: "https://github.com/Isaacog12/tixnaija",
   },
   {
     slug: "vunatransport",
@@ -114,7 +114,7 @@ export const projects: Project[] = [
     ],
     role: "Full-stack development and Gemini API integration.",
     stack: ["React", "TypeScript", "Supabase", "Google Gemini", "TanStack Query"],
-    // TODO: add the live URL and the public repository URL.
+    repoUrl: "https://github.com/Isaacog12/student-cloud-hub",
   },
   {
     slug: "favys-refresh",

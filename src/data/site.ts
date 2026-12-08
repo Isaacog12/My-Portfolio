@@ -14,7 +14,7 @@ export const site = {
   github: "https://github.com/Isaacog12",
   // TODO: add your LinkedIn profile URL, e.g. "https://www.linkedin.com/in/your-handle".
   // The link is hidden while this is empty.
-  linkedin: "",
+  linkedin: "https://ng.linkedin.com/in/isaac-ogbomo-9986163ab",
   // Replace the file in public/ to update the downloadable CV.
   cvUrl: "/Ogbomo-Isaac-CV.pdf",
   cvFileName: "Ogbomo-Isaac-CV.pdf",
