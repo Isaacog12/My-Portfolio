@@ -18,7 +18,7 @@ const ProjectVisual = ({ index, name }: { index: number; name: string }) => {
   return <div className={`project-visual ${visualThemes[index % visualThemes.length]}`}>
     <div className="flex items-center justify-between"><span className="font-mono text-[10px] uppercase tracking-[.2em] text-white/55">Featured project / {String(index + 1).padStart(2, "0")}</span><Layers3 size={17} className="text-white/50" /></div>
     <div className="visual-window">
-      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3"><i className="window-dot bg-rose-300/80" /><i className="window-dot bg-amber-200/80" /><i className="window-dot bg-emerald-300/80" /><span className="ml-auto font-mono text-[9px] text-white/40">{name.toLowerCase().replaceAll(" ", "-")}.app</span></div>
+      <div className="flex items-center gap-2 border-b border-white/10 px-4 py-3"><i className="window-dot bg-rose-300/80" /><i className="window-dot bg-amber-200/80" /><i className="window-dot bg-emerald-300/80" /><span className="ml-auto font-mono text-[9px] text-white/40">{name.toLowerCase().replace(/ /g, "-")}.app</span></div>
       <div className="grid min-h-[145px] grid-cols-[1fr_auto] items-center gap-4 p-5">
         <div><div className="h-2 w-20 rounded-full bg-white/25" /><div className="mt-3 h-2 w-32 max-w-full rounded-full bg-white/15" /><div className="mt-2 h-2 w-24 rounded-full bg-white/10" /><div className="mt-5 flex gap-2"><span className="h-7 w-16 rounded-md bg-white/15" /><span className="h-7 w-10 rounded-md border border-white/15" /></div></div>
         <div className="grid h-20 w-20 place-items-center rounded-2xl border border-white/15 bg-white/10 shadow-2xl"><Icon size={35} strokeWidth={1.4} className="text-white/90" /></div>
